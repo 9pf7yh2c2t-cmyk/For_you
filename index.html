@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة جداً</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f0c1b;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        /* شاشة القفل */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0f0c1b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 0.8s ease-in-out;
+        }
+        .lock-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .lock-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #a19da9;
+            letter-spacing: 1px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        input[type="text"] {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #3d3557;
+            background: #1d1830;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+            width: 220px;
+        }
+        input[type="text"]:focus {
+            border-color: #ff4b72;
+            box-shadow: 0 0 10px rgba(255, 75, 114, 0.3);
+        }
+        button {
+            padding: 10px 30px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(45deg, #ff4b72, #ff7657);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 75, 114, 0.4);
+        }
+        .error-msg {
+            color: #ff4b4b;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+        /* المحتوى السري */
+        #content {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease-in-out;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            background: #1d1830;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #2d2549;
+            display: none;
+        }
+        .image-container {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #fff;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .heart {
+            color: #ff4b72;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            animation: beat 0.6s infinite alternate;
+        }
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة القفل -->
+    <div id="lock-screen">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-title">هذه الصفحة محمية، أدخل تاريخنا السري للفتح</div>
+        <div class="input-group">
+            <input type="text" id="password" placeholder="9/9/2009" autocomplete="off">
+            <button onclick="checkPassword()">افتح الرسالة</button>
+        </div>
+        <div class="error-msg" id="error">الباسورد مش صح.. فكر تاني! ❤️</div>
+    </div>
+
+    <!-- المحتوى السري -->
+    <div id="content">
+        <div class="image-container">
+            <!-- استبدل الرابط اللي تحت ده برابط صورتك المباشر -->
+            <img src="YOUR_IMAGE_URL" alt="صورة خاصة">
+        </div>
+        <div class="message">
+            حقك عليا ومتزعليش مني، وأنا مقدرش أبص لحد غيرك.. إنتي كل حياتي ❤️
+        </div>
+        <div class="heart">❤️</div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const passwordInput = document.getElementById('password').value.trim();
+            const lockScreen = document.getElementById('lock-screen');
+            const content = document.getElementById('content');
+            const error = document.getElementById('error');
+
+            // الباسورد المطلوب
+            if (passwordInput === '9/9/2009') {
+                error.style.display = 'none';
+                
+                // أنيميشن الاختفاء والظهور
+                lockScreen.style.opacity = '0';
+                lockScreen.style.transform = 'translateY(-100%)';
+                
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    content.style.display = 'block';
+                    // إضافة تأثير الـ Fade in للمحتوى
+                    setTimeout(() => {
+                        content.style.opacity = '1';
+                        content.style.transform = 'scale(1)';
+                    }, 50);
+                }, 800);
+
+            } else {
+                error.style.display = 'block';
+                // تأثير اهتزاز خفيف عند الخطأ
+                document.getElementById('password').style.animation = 'shake 0.2s 2';
+                setTimeout(() => {
+                    document.getElementById('password').style.animation = '';
+                }, 400);
+            }
+        }
+
+        // إضافة إمكانية الضغط على Enter للفتح
+        document.getElementById('password').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
